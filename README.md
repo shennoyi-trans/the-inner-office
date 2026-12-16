@@ -21,7 +21,7 @@ powershell -ExecutionPolicy Bypass -File local-preview/start.ps1
 npm run build
 ```
 
-完整构建产物保留在 `dist/`，其中包含字体、品牌图标、Windows ZIP 和 Android APK。服务器只需静态托管，不需要 Node。
+前端改动后，在开发机上构建并将源码与 `dist/` 一起提交。用 `git add -A -- dist` 同时记录新资源和旧哈希文件的删除。Git 跟踪页面、脚本、样式、图片、字体和下载说明，安装包单独分发。
 
 ## 入口与下载
 
@@ -32,13 +32,24 @@ npm run build
 - Bible_talking：https://the-inner-office.me/Bible_talking/
 - GitHub：https://github.com/shennoyi-trans
 
-本次安装包来自 `D:\Bible_talking\release\`，复制到 `public/downloads/`，构建时会带入 `dist/downloads/`。更新安装包后重新构建即可。安装包不提交 Git；从新 checkout 构建前需要补齐同名文件，避免下载链接失效。下载页标示的是约数大小（MiB）。
+开发机上的安装包来自 `D:\Bible_talking\release\`。本地运行 `npm run build` 前，需在 `public/downloads/` 备齐下列文件，构建检查通过后 Vite 会把它们复制到 `dist/downloads/`。两个下载目录都只跟踪顶层的 `.txt` 说明文件。
+
+- `Bible_talking-Windows-x64-offline.zip`
+- `Bible_talking.apk`
 
 Windows 便携包需要完整解压并安装 WebView2；Android 要求 8.0+、ARM64，项目记录尚未完成真机验收，因此标为实验版。使用说明一并放在 `public/downloads/`。Metalks 客户端未发布，只保留说明和网页版入口。
 
 ## 部署到现有主站
 
-将 **dist 内的全部内容** 上传到独立静态目录，例如 `/var/www/the-inner-office`。在现有域名的 Nginx HTTPS server 块中将根站点指向该目录：
+如果 Nginx 的站点根目录指向仓库的 `dist/`，在服务器仓库中执行以下命令即可更新页面，无需安装 Node 或重新构建。
+
+```sh
+git pull --ff-only origin main
+```
+
+已有的安装包保留在服务器的 `dist/downloads/`，常规拉取会保留这些文件。新部署或更新安装包时，将上面两个文件单独上传到该目录，保持文件名不变。如果服务器的 `public/downloads/` 已有对应安装包，也可以直接复制到 `dist/downloads/`。避免用 `git clean -fdx` 或带删除选项的目录同步清除这些文件。
+
+若首次拉取时 Git 提示本机构建文件冲突，先备份原 `dist/`，再移开冲突的构建文件并重新拉取，最后核对两个安装包。若使用独立静态目录（例如 `/var/www/the-inner-office`），需将 `dist/` 内容同步到实际站点目录。以下为 Nginx HTTPS server 块示例。
 
 ```nginx
 root /var/www/the-inner-office;

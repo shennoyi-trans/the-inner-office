@@ -1,8 +1,11 @@
 node_modules/
 .npm-cache/
-dist/
 local-preview/*.log
 local-preview/*.pid
 artifacts/
-public/downloads/*.zip
-public/downloads/*.apk
+
+# Publish the built site, but keep installers out of both download directories.
+/public/downloads/*
+!/public/downloads/*.txt
+/dist/downloads/*
+!/dist/downloads/*.txt
