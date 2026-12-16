@@ -115,7 +115,7 @@ main { flex: 1; outline: none; }
   gap: clamp(18px, 2.8vw, 42px);
   filter: drop-shadow(0 4px 0 #ac89f9) drop-shadow(0 4px 0 #361f71) drop-shadow(0 8px 20px #24145f99);
 }
-.wordmark img { width: clamp(340px, min(34vw, 54svh), 520px); height: auto; }
+.wordmark svg { width: clamp(340px, min(34vw, 54svh), 520px); height: auto; }
 .wordmark::before, .wordmark::after {
   content: "";
   background: #ffe59e;
@@ -332,7 +332,7 @@ main { flex: 1; outline: none; }
     padding: clamp(30px, 11svh, 135px) 0;
   }
   .wordmark { gap: 4vw; filter: drop-shadow(0 3px #a57bf5) drop-shadow(0 3px #3b236a); }
-  .wordmark img { width: min(66vw, 330px); }
+  .wordmark svg { width: min(66vw, 330px); }
   .wordmark::before, .wordmark::after { width: 4vw; }
   .project-grid { grid-template-columns: 1fr; gap: 16px; margin-top: clamp(36px, 8svh, 105px); }
   .project-card-link {

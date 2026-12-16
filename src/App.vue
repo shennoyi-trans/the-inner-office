@@ -12,6 +12,7 @@ import {
 } from "lucide-vue-next";
 import MusicToggle from "./MusicToggle.vue";
 import ProjectIcon from "./ProjectIcon.vue";
+import SiteWordmark from "./SiteWordmark.vue";
 import { links } from "./links";
 
 const MergeGame = defineAsyncComponent(() => import("./game/MergeGame.vue"));
@@ -19,19 +20,19 @@ const projects = [
   {
     id: "metalks",
     name: "Metalks",
-    tagline: "在对话中发现你的观念",
-    description: "与 AI 对话，让思考沉淀为自己的知识与记忆。",
+    tagline: "和 AI 接着聊上次的话题",
+    description: "开启长期记忆后，AI 可以参考之前的对话和笔记，你不用从头讲起。",
   },
   {
     id: "bible-talking",
     name: "Bible_talking",
-    tagline: "用日常的话，找到原文的回应",
-    description: "检索圣经与自定义语料，找到可引用的文字和出处。",
+    tagline: "只记得大意，也能查经文",
+    description: "试着搜「别为明天的事发愁」，看看相关经文的出处和上下文。你也可以在自己导入的文本里查找原句。",
   },
   {
     id: "zhuzhu",
     name: "合成小诸诸",
-    tagline: "让同级小球碰个面",
+    tagline: "这一局能合到 10 级吗？",
   },
 ];
 const hash = ref(location.hash);
@@ -87,8 +88,8 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
     </header>
     <main id="content" ref="mainContent" tabindex="-1">
       <section v-if="!currentProject" class="projects" aria-label="项目入口">
-        <h1 class="wordmark">
-          <img src="./wordmark.svg" width="464" height="80" alt="颅内事务所" />
+        <h1 class="wordmark" aria-label="颅内事务所">
+          <SiteWordmark />
         </h1>
         <div class="project-grid">
           <a
