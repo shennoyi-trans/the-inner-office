@@ -1,6 +1,8 @@
 # The Inner Office
 
-Vue 3 + Vite 个人项目门户，沿用 Metalks 的暖白背景、紫色与 OPPO Sans。首页整张项目卡片可点击，功能入口集中在各项目详情页的「网页版」和「下载」分区。首页为 `/#/`，详情页为 `/#/metalks` 和 `/#/bible-talking`，支持刷新、浏览器前进后退与直接访问，无需服务器配置 SPA 路由。旧 `/#downloads` 链接进入 Bible_talking 详情页。
+Vue 3 + Vite 个人项目门户，采用像素城市夜景、手绘 SVG 标题与 OPPO Sans。首页整张项目卡片可点击，功能入口集中在各项目详情页的「网页版」和「下载」分区。首页为 `/#/`，详情页为 `/#/metalks` 和 `/#/bible-talking`，支持刷新、浏览器前进后退与直接访问，无需服务器配置 SPA 路由。旧 `/#downloads` 链接进入 Bible_talking 详情页。
+
+页头的音符开关控制 Web Audio 合成的背景音乐，默认关闭。星光、流星与卡片动效跟随系统的「减少动态效果」设置。
 
 ## 本地开发
 
@@ -54,4 +56,4 @@ location ^~ /downloads/ {
 
 保留已有 `/Bible_talking/` 代理和 `/Bible_talking` 重定向规则、HTTPS 证书及其他路由。检查 `nginx -t` 成功后重载。这里仅提供部署文件，不会连接或修改服务器。
 
-字体及 Metalks 标志复用本机 Metalks 项目资源。网页资源全部同源加载，没有外部字体或 CDN 请求。
+字体复用本机 Metalks 项目资源。网页资源全部同源加载，没有外部字体或 CDN 请求。

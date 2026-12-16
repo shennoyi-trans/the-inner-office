@@ -3,17 +3,15 @@ import { computed, defineAsyncComponent, nextTick, onMounted, onUnmounted, ref }
 import {
   ArrowLeft,
   ArrowUpRight,
-  ArrowRight,
-  BookOpen,
   Download,
   Github,
-  DoorOpen,
   Monitor,
   Smartphone,
   FlaskConical,
   Clock3,
-  Gamepad2,
 } from "lucide-vue-next";
+import MusicToggle from "./MusicToggle.vue";
+import ProjectIcon from "./ProjectIcon.vue";
 import { links } from "./links";
 
 const MergeGame = defineAsyncComponent(() => import("./game/MergeGame.vue"));
@@ -21,26 +19,19 @@ const projects = [
   {
     id: "metalks",
     name: "Metalks",
-    number: "01",
-    category: "对话与思考",
     tagline: "在对话中发现你的观念",
     description: "与 AI 对话，让思考沉淀为自己的知识与记忆。",
   },
   {
     id: "bible-talking",
     name: "Bible_talking",
-    number: "02",
-    category: "文字与共鸣",
     tagline: "用日常的话，找到原文的回应",
     description: "检索圣经与自定义语料，找到可引用的文字和出处。",
   },
   {
     id: "zhuzhu",
     name: "合成小诸诸",
-    number: "03",
-    category: "休闲小游戏",
     tagline: "让同级小球碰个面",
-    description: "滑动瞄准，松手投放，试试能合成到第几级。",
   },
 ];
 const hash = ref(location.hash);
@@ -77,16 +68,28 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
     >跳转到内容</a
   >
   <div class="site-shell" :class="{ 'game-shell': currentProject?.id === 'zhuzhu' }">
+    <div class="sky" aria-hidden="true">
+      <i class="meteor"></i><i class="meteor"></i>
+      <i v-for="i in 8" :key="i" class="star"></i>
+    </div>
     <header class="site-header">
       <a class="brand" href="#/" aria-label="颅内事务所首页">
-        <span class="brand-symbol"
-          ><DoorOpen :size="21" :stroke-width="1.7"
-        /></span>
-        <span>颅内事务所</span>
+        <img src="/favicon.svg" width="36" height="36" alt="" />
+        The Inner Office
       </a>
+      <div class="header-actions">
+        <MusicToggle />
+        <a :href="links.github" target="_blank" rel="noopener noreferrer"
+          data-tooltip="访问 shennoyi-trans 的 GitHub 主页" aria-label="访问我的 GitHub（新标签页）">
+          <Github :size="18" /> GitHub <ArrowUpRight :size="15" />
+        </a>
+      </div>
     </header>
     <main id="content" ref="mainContent" tabindex="-1">
       <section v-if="!currentProject" class="projects" aria-label="项目入口">
+        <h1 class="wordmark">
+          <img src="./wordmark.svg" width="464" height="80" alt="颅内事务所" />
+        </h1>
         <div class="project-grid">
           <a
             v-for="project in projects"
@@ -98,31 +101,11 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
             :data-tooltip="project.id === 'zhuzhu' ? '进入游戏' : `查看 ${project.name} 的介绍与使用入口`"
           >
             <div class="card-top">
-              <span class="category"
-                >{{ project.number }} <span>/</span>
-                {{ project.category }}</span
-              >
-              <span
-                class="project-mark"
-                :class="{ 'book-mark': project.id === 'bible-talking' }"
-              >
-                <img
-                  v-if="project.id === 'metalks'"
-                  src="/brand/metalks-mark.png"
-                  alt=""
-                  width="39"
-                  height="39"
-                />
-                <Gamepad2 v-else-if="project.id === 'zhuzhu'" :size="31" :stroke-width="1.5" />
-                <BookOpen v-else :size="31" :stroke-width="1.5" />
-              </span>
+              <ProjectIcon :project="project.id" />
+              <ArrowUpRight class="card-direction" :size="24" aria-hidden="true" />
             </div>
-            <h2>{{ project.name }}<span class="title-dot">.</span></h2>
+            <h2>{{ project.name }}</h2>
             <p class="project-tagline">{{ project.tagline }}</p>
-            <p class="project-description">{{ project.description }}</p>
-            <span class="card-direction" aria-hidden="true"
-              ><ArrowRight :size="21"
-            /></span>
           </a>
         </div>
       </section>
@@ -140,29 +123,13 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
           class="project-card detail-card"
           :class="`${currentProject.id}-card`"
         >
-          <div class="card-top">
-            <span class="category"
-              >{{ currentProject.number }} <span>/</span>
-              {{ currentProject.category }}</span
-            >
-            <span
-              class="project-mark"
-              :class="{ 'book-mark': currentProject.id === 'bible-talking' }"
-            >
-              <img
-                v-if="currentProject.id === 'metalks'"
-                src="/brand/metalks-mark.png"
-                alt=""
-                width="39"
-                height="39"
-              />
-              <BookOpen v-else :size="31" :stroke-width="1.5" />
-            </span>
+          <div class="detail-intro">
+            <ProjectIcon :project="currentProject.id" />
+            <div>
+              <h1 :id="`${currentProject.id}-title`">{{ currentProject.name }}</h1>
+              <p class="project-tagline">{{ currentProject.tagline }}</p>
+            </div>
           </div>
-          <h1 :id="`${currentProject.id}-title`">
-            {{ currentProject.name }}<span class="title-dot">.</span>
-          </h1>
-          <p class="project-tagline">{{ currentProject.tagline }}</p>
           <p class="project-description">{{ currentProject.description }}</p>
           <div class="detail-sections">
             <section class="detail-section" aria-labelledby="web-heading">
@@ -199,7 +166,7 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
               </div>
               <a
                 v-else
-                class="action primary bible-primary"
+                class="action primary"
                 :href="links.bible"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -253,15 +220,6 @@ onUnmounted(() => window.removeEventListener("hashchange", syncHash));
     </main>
     <footer class="site-footer">
       <span>© {{ new Date().getFullYear() }} The Inner Office</span>
-      <a
-        :href="links.github"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-tooltip="访问 shennoyi-trans 的 GitHub 主页"
-        aria-label="访问我的 GitHub（新标签页）"
-      >
-        <Github :size="16" /> 在 GitHub 找到我 <ArrowUpRight :size="14" />
-      </a>
     </footer>
   </div>
 </template>
